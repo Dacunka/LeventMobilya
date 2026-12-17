@@ -1,47 +1,32 @@
-const hero = document.querySelector('.hero');
-const slides = hero.querySelectorAll('.slide');
-const controls = hero.querySelector('.controls');
-const [previous, next, pause] = controls.querySelectorAll('button');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const showcase = document.querySelector('.showcase');
+const slides = showcase.querySelectorAll('.slide');
+const controls = showcase.querySelector('.controls');
+const [previous, next] = controls.querySelectorAll('button');
+const position = showcase.querySelector('.position');
 let index = 0;
-let timer;
-let paused = motion.matches;
-let hovering = false;
-let touching = false;
-
-function schedule() {
-  clearTimeout(timer);
-  if (!paused && !hovering && !touching && !document.hidden && !hero.querySelector(':focus-visible')) {
-    timer = setTimeout(() => move(1), 5000);
-  }
-}
 
 function move(step) {
   slides[index].hidden = true;
   index = (index + step + slides.length) % slides.length;
   slides[index].hidden = false;
-  controls.querySelector('output').value = String(index + 1).padStart(2, '0');
-  controls.querySelector('progress').value = index + 1;
-  schedule();
-}
-
-function setPaused(value) {
-  paused = value;
-  pause.classList.toggle('paused', paused);
-  pause.setAttribute('aria-label', paused ? 'Oynat' : 'Duraklat');
-  schedule();
+  position.querySelector('output').value = String(index + 1).padStart(2, '0');
 }
 
 previous.onclick = () => move(-1);
 next.onclick = () => move(1);
-pause.onclick = () => setPaused(!paused);
-motion.onchange = () => setPaused(motion.matches);
-hero.onpointerenter = event => { hovering = event.pointerType === 'mouse'; schedule(); };
-hero.onpointerleave = () => { hovering = false; schedule(); };
-hero.ontouchstart = () => { touching = true; schedule(); };
-hero.ontouchend = hero.ontouchcancel = () => { touching = false; schedule(); };
-hero.addEventListener('focusin', schedule);
-hero.addEventListener('focusout', () => setTimeout(schedule));
-document.addEventListener('visibilitychange', schedule);
-controls.hidden = false;
-setPaused(paused);
+showcase.onkeydown = event => {
+  if (event.key === 'ArrowLeft') move(-1);
+  if (event.key === 'ArrowRight') move(1);
+};
+let start;
+showcase.addEventListener('touchstart', event => {
+  start = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive: true});
+showcase.addEventListener('touchend', event => {
+  if (!start) return;
+  const dx = event.changedTouches[0].clientX - start.clientX;
+  const dy = event.changedTouches[0].clientY - start.clientY;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+  start = null;
+}, {passive: true});
+controls.hidden = position.hidden = false;

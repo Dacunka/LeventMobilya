@@ -6,15 +6,32 @@ const [closePhoto, previousPhoto, nextPhoto] = viewer.querySelectorAll('button')
 let selected;
 
 if (filters) {
-  filters.hidden = false;
-  for (const button of filters.children) {
+  const options = [...filters.children];
+  const slug = button => button.textContent.toLocaleLowerCase('tr').replaceAll(' ', '-');
+
+  function applyFilter(selected) {
+    for (const option of options) option.setAttribute('aria-pressed', option === selected);
+    for (const card of cards) {
+      card.hidden = selected !== options[0] && card.dataset.category !== selected.textContent;
+    }
+  }
+
+  function readFilter() {
+    const category = new URL(location.href).searchParams.get('alan');
+    applyFilter(options.find(option => slug(option) === category) || options[0]);
+  }
+
+  for (const button of options) {
     button.onclick = () => {
-      for (const option of filters.children) option.setAttribute('aria-pressed', option === button);
-      for (const card of cards) {
-        card.hidden = button !== filters.firstElementChild && card.dataset.category !== button.textContent;
-      }
+      const url = new URL(location.href);
+      if (button === options[0]) url.searchParams.delete('alan');
+      else url.searchParams.set('alan', slug(button));
+      history.replaceState(null, '', url);
+      applyFilter(button);
     };
   }
+  readFilter();
+  filters.hidden = false;
 }
 
 function displayPhoto(card) {
