@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dacunka.github.io/LeventMobilya/sitemap.xml

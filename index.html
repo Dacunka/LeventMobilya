@@ -1,362 +1,116 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Levent Mobilya ile evinize gelen güzellik.">
-    <meta name="author" content="Levent Mobilya">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Levent Mobilya</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.ico" type="image/favicon">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İzmir Çiğli’de Ölçüye Özel Mobilya | Levent Mobilya</title>
+  <meta name="description" content="Levent Mobilya, İzmir Çiğli’de 30 yılı aşkın deneyimle mutfak, banyo, vestiyer ve gardırop üretiyor. Projeleri inceleyin ve teklif alın.">
+  <meta property="og:title" content="İzmir Çiğli’de Ölçüye Özel Mobilya | Levent Mobilya">
+  <meta property="og:description" content="Levent Mobilya, İzmir Çiğli’de 30 yılı aşkın deneyimle mutfak, banyo, vestiyer ve gardırop üretiyor. Projeleri inceleyin ve teklif alın.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Levent Mobilya",
+  "telephone": "+905431591689",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Küçük Çiğli, 8753. Sk. 10 A",
+    "addressLocality": "Çiğli",
+    "addressRegion": "İzmir",
+    "postalCode": "35610",
+    "addressCountry": "TR"
+  }
+}
+  </script>
+  <script defer src="js/navbar.js"></script>
+  <script defer src="js/slider.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/counter.js"></script>
 </head>
 <body>
-  <nav class="nav">
-    <h2 class="logo">Levent Mobilya</h2>
-
-    <button class="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="primary-menu">
-      <span class="line"></span>
-      <span class="line"></span>
-      <span class="line"></span>
-    </button>
-
-    <ul id="primary-menu" class="nav-list">
-      <li class="button"><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
-      <li class="button"><a href="about.html"><i class="fa-solid fa-circle-info"></i> Hakkımızda</a></li>
-      <li class="button"><a href="contact.html"><i class="fa-solid fa-phone"></i> İletişim</a></li>
-    </ul>
-  </nav>
-
-  <div class="menu-overlay"></div>
-
-<script>
-(function(){
-  const nav     = document.querySelector('.nav');
-  const toggle  = document.querySelector('.nav-toggle');
-  const menu    = document.getElementById('primary-menu');
-  const overlay = document.querySelector('.menu-overlay');
-  if(!nav || !toggle || !menu || !overlay) return;
-
-  const mq = window.matchMedia('(max-width:700px)');
-  const isMobile = () => mq.matches;
-
-  // ——— yardımcılar ———
-  function lockScroll(){ document.body.style.overflow = 'hidden'; }
-  function unlockScroll(){ document.body.style.overflow = ''; }
-
-  function applyMobileClosed(){
-    if(!isMobile()) return;
-    menu.style.height = '0px';
-    menu.style.opacity = '0';
-    menu.style.pointerEvents = 'none';
-    nav.classList.remove('nav--open');
-    toggle.setAttribute('aria-expanded','false');
-    unlockScroll();
-  }
-
-  function applyMobileOpen(){
-    if(!isMobile()) return;
-    
-    menu.style.height = menu.scrollHeight + 'px';
-    menu.style.opacity = '1';
-    menu.style.pointerEvents = 'auto';
-    nav.classList.add('nav--open');
-    toggle.setAttribute('aria-expanded','true');
-    lockScroll();
-  }
-
-  function clearInlineForDesktop(){
-
-    menu.style.height = '';
-    menu.style.opacity = '';
-    menu.style.pointerEvents = '';
-    nav.classList.remove('nav--open');
-    toggle.setAttribute('aria-expanded','false');
-    unlockScroll();
-  }
-
-  function initState(){
-    if(isMobile()){
-      applyMobileClosed();
-    }else{
-      clearInlineForDesktop();
-    }
-  }
-
-  toggle.addEventListener('click', function(){
-    if(!isMobile()) return;
-    const open = nav.classList.contains('nav--open');
-    if(open){ applyMobileClosed(); } else { applyMobileOpen(); }
-  });
-
-  menu.addEventListener('click', function(e){
-    if(isMobile() && e.target.closest('a')) applyMobileClosed();
-  });
-
-  overlay.addEventListener('click', function(){
-    if(isMobile() && nav.classList.contains('nav--open')) applyMobileClosed();
-  });
-
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && isMobile() && nav.classList.contains('nav--open')){
-      applyMobileClosed();
-    }
-  });
-
-  document.addEventListener('click', function(e){
-    if(!isMobile()) return;
-    if(!nav.contains(e.target) && nav.classList.contains('nav--open')){
-      applyMobileClosed();
-    }
-  });
-
-  const mqHandler = function(e){
-    if(e.matches){ 
-      applyMobileClosed();
-    }else{         
-      clearInlineForDesktop();
-    }
-  };
-  if(mq.addEventListener) mq.addEventListener('change', mqHandler);
-  else if(mq.addListener) mq.addListener(mqHandler);
-
-  const ro = new ResizeObserver(() => {
-    if(isMobile() && nav.classList.contains('nav--open')){
-      menu.style.height = menu.scrollHeight + 'px';
-    }
-  });
-  ro.observe(menu);
-
-  initState();
-})();
-</script>
-
-    <header>
-      <div class="slideshow-container">
-
-        <div class="mySlides fade">
-          <div class="numbertext">1/5</div>
-          <img src="img/slide_1.webp">
-          <div class="text">Levent Mobilya Kalitesiyle...</div>
-        </div>
-
-        <div class="mySlides fade">
-          <div class="numbertext">2/5</div>
-          <img src="img/slide_2.webp">
-          <div class="text">Levent Mobilya Kalitesiyle...</div>
-        </div>
-
-        <div class="mySlides fade">
-          <div class="numbertext">3/5</div>
-          <img src="img/slide_3.webp">
-          <div class="text">Levent Mobilya Kalitesiyle...</div>
-        </div>
-
-        <div class="mySlides fade">
-          <div class="numbertext">4/5</div>
-          <img src="img/slide_4.webp">
-          <div class="text">Levent Mobilya Kalitesiyle...</div>
-        </div>
-
-        <div class="mySlides fade">
-          <div class="numbertext">5/5</div>
-          <img src="img/slide_5.webp">
-          <div class="text">Levent Mobilya Kalitesiyle...</div>
-        </div>
-
-      <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-      <a class="next" onclick="plusSlides(1)">&#10095;</a>
-      </div>
-      <br>
-
-      <div style="text-align:center; margin-top: -20px;">
-        <span class="dot" onclick="currentSlide(1)"></span>
-        <span class="dot" onclick="currentSlide(2)"></span>
-        <span class="dot" onclick="currentSlide(3)"></span>
-        <span class="dot" onclick="currentSlide(4)"></span>
-        <span class="dot" onclick="currentSlide(5)"></span>
-      </div>
-    </header>
-    
-    <script>
-    let slideIndex = 1;
-let autoplayInterval = null;     // setInterval referansı
-const AUTOPLAY_MS = 5000;        // geçiş süresi (ms)
-
-// İlk slaytı göster
-showSlides(slideIndex);
-
-// Next/previous controls
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-  restartAutoplay();             // manuel tıklamada süreyi sıfırla
-}
-
-// Thumbnail image controls
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-  restartAutoplay();
-}
-
-function showSlides(n) {
-  let i;
-  const slides = document.getElementsByClassName("mySlides");
-  const dots = document.getElementsByClassName("dot");
-
-  if (slides.length === 0) return;
-
-  if (n > slides.length) { slideIndex = 1; }
-  if (n < 1) { slideIndex = slides.length; }
-
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
-  }
-  for (i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active", "");
-  }
-
-  slides[slideIndex - 1].style.display = "block";
-  if (dots.length) dots[slideIndex - 1].className += " active";
-}
-
-/* === Otomatik geçiş === */
-function startAutoplay() {
-  if (autoplayInterval) return;
-  autoplayInterval = setInterval(() => {
-    plusSlides(1);                // sıradaki slayta geç
-  }, AUTOPLAY_MS);
-}
-
-function stopAutoplay() {
-  clearInterval(autoplayInterval);
-  autoplayInterval = null;
-}
-
-function restartAutoplay() {
-  stopAutoplay();
-  startAutoplay();
-}
-
-// Sayfa yüklendiğinde başlat
-startAutoplay();
-
-/* === Hover / touch üzerinde durdur (isteğe bağlı ama kullanıcı dostu) === */
-// Dış sarmalayıcıya id="slideshow" ver (mySlides'ları kapsayan eleman)
-const wrapper = document.getElementById("slideshow");
-if (wrapper) {
-  wrapper.addEventListener("mouseenter", stopAutoplay);
-  wrapper.addEventListener("mouseleave", startAutoplay);
-  // mobil: parmak değdiğinde dur, çekince devam et
-  wrapper.addEventListener("touchstart", stopAutoplay, {passive: true});
-  wrapper.addEventListener("touchend", startAutoplay);
-}
-
-    </script>
-
-
-    <main>
-      <div class="main">
-        <h2>Levent Mobilya</h2>
-          <p>Levent Mobilya olarak, <strong>30 yılı aşkın süredir</strong> mutfak dolabından vestiyere, banyo dolabından yüklüğe kadar <strong>tüm ahşap işlerinizde yanınızdayız.</strong> Küçük atölyemizde başladığımız bu yolculukta, bugün hâlâ aynı özenle, aynı dürüstlükle işimizi yapıyoruz.
-            <br/>
-            <br/>
-            <strong>Biz süslü laflar değil, sağlam işçilik ve güler yüzlü hizmet sunuyoruz.</strong> Ölçü alırız, size en uygun şekilde tasarlarız, malzemeden kısmadan, işçiliği eksiltmeden <strong>yıllarca kullanacağınız dolapları</strong> yerinize teslim ederiz.
-            <br/>
-            <br/>
-             Her işi “nasıl olsa yapılır” diye değil, <strong>“kendi evimize yapıyormuşuz gibi”</strong> düşünerek yaparız. Ustamız Levent Bey, işin başından sonuna kadar işin içindedir.
-             Mutfak yeniliyorsanız, yeni vestiyere ihtiyacınız varsa ya da evinizde küçük bir marangoz dokunuşu gerekiyorsa, bir çayımızı içmeye bekleriz.
-          </p>
-          <br>
-          <a href="contact.html"><button  class="indexBtn"><span><i class="fa-solid fa-phone" style="padding-right: 5px;"></i>Bize Ulaşın</span></button></a>
-      </div>  
-    </main>
-
-    <hr>
-    <h1 style="text-align: center; color: white;">Neden Biz?</h1>
-    <hr>
-
-    <section class="flex-container">
-        <div class="section1">
-            <h3 style="text-align: center;"><i class="fa-solid fa-hammer" style="padding-right: 5px;"></i>30+ Yıllık Deneyim</h3>
-            <p style="padding-top: 10px;">Uzun yıllardır süregelen marangozluk geleneğiyle, ahşaba hayat veriyoruz. El işçiliğiyle harmanladığımız tecrübemizle, her detayı özenle işliyor; sağlamlık ve estetiği buluşturuyoruz. Mobilyadan kişiye özel tasarımlara kadar, 30 yılı aşan ustalığımızla hizmet sunuyor, müşterilerimize güvenilir çözümler üretmeye devam ediyoruz.</p>
-        </div>
-        <div class="section2">
-            <h3 style="text-align: center;"><i class="fa-solid fa-handshake" style="padding-right: 5px;"></i>Güvenilirlik</h3>
-            <p style="padding-top: 10px;">Her işimizde verdiğimiz sözleri tutar, zamanında teslimat ve kaliteli işçilikle güveninizi kazanırız. Süreç boyunca sizi düzenli bilgilendirir, ihtiyaçlarınıza en uygun çözümleri sunarız. Kaliteli malzeme, deneyim ve dürüstlük sayesinde bizi tercih edenlerle uzun süreli iş birlikleri kurarız.</p>
-        </div>
-        <div class="section3">
-            <div id="counter-container" style="font-size: 20px; font-weight: bold; text-align: center; padding-top: 15px;">
-  <span id="counter">1</span>+ Sayısız Müşteri Memnuniyeti
-</div>
-  <p style="padding-top: 25px;">Yüzlerce müşterimizin hayalini gerçeğe dönüştürdük. Beklentileri aşmayı, sağlamlık ve estetiği bir araya getirmeyi ilke edindik. Her projede özenle çalıştık. Müşteri memnuniyetini odağımıza aldık. Bizi tercih edenlerin çoğu, tekrar bizimle çalışmayı tercih etti ve çevresine tavsiye etti.</p>
-<script>
-  const counterEl = document.getElementById('counter');
-  const containerEl = document.getElementById('counter-container');
-  let hasStarted = false;
-
-  function animateCount(start, end, duration) {
-    let startTime = null;
-
-    function step(timestamp) {
-      if (!startTime) startTime = timestamp;
-      const progress = timestamp - startTime;
-      const current = Math.min(Math.floor(start + (end - start) * (progress / duration)), end);
-      counterEl.textContent = current;
-      if (current < end) {
-        requestAnimationFrame(step);
-      }
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  function isInViewport(element) {
-    const rect = element.getBoundingClientRect();
-    return (
-      rect.top <= window.innerHeight &&
-      rect.bottom >= 0
-    );
-  }
-
-  function onScroll() {
-    if (!hasStarted && isInViewport(containerEl)) {
-      hasStarted = true;
-      animateCount(1, 1000, 2000);
-    }
-  }
-
-  window.addEventListener('scroll', onScroll);
-  window.addEventListener('load', onScroll);
-</script>
-        </div>
-    </section>
-
-    <footer>
-      <div class="footer">
-        <div class="footer1">
-          <h3 style="text-align: center;">Levent Mobilya</h3>
-          <p style="margin-top: -5px;">30 yıldan fazla deneyim, sayısız müşteri memnuniyeti, kaliteli işçiliği ve öne çıkan güvenirliği ile evinize renk katıyoruz.</p>
-        </div>
-        <div class="footer2">
-          <h3 style="text-align: center;">Menü</h3>
-          <ul style="margin-right: 35px; margin-top: -5px;">
-            <li><a href="index.html">Ana Sayfa</a></li>
-            <li><a href="about.html">Hakkımızda</a></li>
-            <li><a href="contact.html">İletişim</a></li>
-          </ul>
-        </div>
-        <div class="footer3">
-          <h3 style="text-align: center;">Bize Ulaşın</h3>
-          <ul style="margin-right: 35px; margin-top: -5px;">
-            <li><i class="fa-solid fa-location-dot" style="padding-right: 7px;"></i><a href="https://maps.app.goo.gl/aqymTpxToqVYMSNz6" target="_blank">Küçük Çiğli, 8753. Sk. 10 A, 35610 Aosb/Çiğli/İzmir</a></li>
-            <li><i class="fa-brands fa-whatsapp" style="padding-right: 7px;"></i><a href="https://wa.me/905072788725?text=Merhaba,%20web%20sitenizden%20ulaşıyorum." target="_blank">Whattsap</a></li>
-            <li><i class="fa-brands fa-instagram" style="padding-right: 7px;"></i><a href="https://www.instagram.com/levent.ozkul35/?utm_source=ig_web_button_share_sheet" target="_blank">Instagram</a></li>
-          </ul>
-        </div>
-      </div>
-    </footer>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40V8l10-5v31l12 6-9 5zM20 30V13l12-6v25l-6 3V17M38 4l7 4v31l-14 7-6-3 13-7z" fill="currentColor"/></svg>Levent Mobilya</a>
+    <button class="menu" hidden aria-label="Menü" aria-controls="links" aria-expanded="false">☰</button>
+    <nav id="links">
+      <a href="index.html" aria-current="page">Ana Sayfa</a>
+      <a href="projects.html">Projelerimiz</a>
+      <a href="about.html">Hakkımızda</a>
+      <a href="contact.html">İletişim</a>
+    </nav>
+    <a class="btn" href="contact.html#teklif">Teklif al <span aria-hidden="true"><svg class="diagonal" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+  </div>
+</header>
+<main>
+<section class="hero" aria-label="Mobilya örnekleri">
+    <div class="slide"><img src="img/slide_1.webp" alt="Siyah sarkıt lambalar altında beyaz tezgâhlı ada ve ahşap mutfak dolapları" width="1600" height="900" fetchpriority="high"></div>
+    <div class="slide" hidden><img src="img/slide_9.webp" alt="Işıklı ayna, ahşap boy dolabı ve lavabo ünitesi" width="1600" height="900" loading="lazy"></div>
+    <div class="slide" hidden><img src="img/slide_3.webp" alt="Beyaz kapaklı, açık raflı ve çekmeceli gardırop" width="1600" height="900" loading="lazy"></div>
+    <div class="slide" hidden><img src="img/slide_6.webp" alt="Yeşil duvarda altın motifli ahşap kapı" width="1600" height="900" loading="lazy"></div>
+    <div class="slide" hidden><img src="img/slide_2.webp" alt="Pirinç kulplu beyaz çerçeveli mutfak dolapları" width="1600" height="900" loading="lazy"></div>
+  <div class="wrap">
+    <div class="eyebrow">İzmir · Çiğli</div>
+    <h1>Evinize özel,<br><em>usta işi mobilya.</em></h1>
+    <p>30 yılı aşkın süredir mutfaktan banyoya, yaşam alanlarınıza özel mobilyalar üretiyoruz.</p>
+    <a class="btn light" href="projects.html">Projelerimizi keşfedin <span aria-hidden="true">→</span></a>
+    <div class="controls" hidden>
+      <button aria-label="Önceki slayt">←</button>
+      <button aria-label="Sonraki slayt">→</button>
+      <output aria-live="off">01</output><progress max="5" value="1" aria-label="Slayt"></progress>05
+      <button aria-label="Duraklat"></button>
+    </div>
+  </div>
+</section>
+<section class="wrap block">
+  <div class="eyebrow">Portfolyo</div>
+  <div class="heading"><h2>Seçili projeler</h2><a href="projects.html">Tüm projeler <svg class="diagonal" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
+  <div class="grid">
+    <a class="card" data-category="Mutfak" href="img/slide_2.webp">
+      <img src="img/slide_2.webp" alt="Pirinç kulplu beyaz çerçeveli mutfak dolapları" width="1600" height="900" loading="lazy">
+      <small>Mutfak</small><span>Klasik beyaz mutfak <b aria-hidden="true"><svg class="diagonal" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></b></span>
+    </a>
+    <a class="card" data-category="Banyo" href="img/slide_9.webp">
+      <img src="img/slide_9.webp" alt="Işıklı ayna, ahşap boy dolabı ve lavabo ünitesi" width="1600" height="900" loading="lazy">
+      <small>Banyo</small><span>Ahşap banyo takımı <b aria-hidden="true"><svg class="diagonal" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></b></span>
+    </a>
+    <a class="card" data-category="Gardırop" href="img/slide_3.webp">
+      <img src="img/slide_3.webp" alt="Beyaz kapaklı, açık raflı ve çekmeceli gardırop" width="1600" height="900" loading="lazy">
+      <small>Gardırop</small><span>Gömme gardırop <b aria-hidden="true"><svg class="diagonal" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></b></span>
+    </a>
+  </div>
+  <dialog aria-label="Proje fotoğrafı">
+    <button aria-label="Kapat" autofocus>×</button>
+    <img alt="">
+    <div><button aria-label="Önceki fotoğraf">←</button><span aria-live="polite"></span><button aria-label="Sonraki fotoğraf">→</button></div>
+  </dialog>
+</section>
+<section class="dark">
+  <div class="wrap block split">
+    <img src="img/slide_6.webp" alt="Yeşil duvarda altın motifli ahşap kapı" width="1600" height="900" loading="lazy">
+    <div><div class="eyebrow">Atölyemiz</div>
+    <h2><span id="years">30</span>+ yıllık deneyim</h2>
+    <p>Çiğli’deki atölyemizde her işe ölçü alarak başlıyoruz. Tasarımı birlikte netleştiriyor, mobilyanızı üretiyor ve evinize monte ediyoruz.</p>
+    <a class="btn light" href="about.html">Bizi tanıyın <span aria-hidden="true"><svg class="diagonal" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a></div>
+  </div>
+</section>
+</main>
+<footer class="dark">
+  <div class="wrap grid">
+    <a class="logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40V8l10-5v31l12 6-9 5zM20 30V13l12-6v25l-6 3V17M38 4l7 4v31l-14 7-6-3 13-7z" fill="currentColor"/></svg>Levent Mobilya</a>
+    <div><a href="https://maps.app.goo.gl/aqymTpxToqVYMSNz6">Küçük Çiğli, 8753. Sk. 10 A<br>35610 AOSB, Çiğli / İzmir</a></div>
+    <div><a href="tel:+905431591689">0543 159 16 89</a><br><a href="https://wa.me/905072788725">WhatsApp</a> · <a href="https://www.instagram.com/levent.ozkul35/">Instagram</a></div>
+  </div>
+</footer>
+<a class="whatsapp" href="https://wa.me/905072788725" aria-label="WhatsApp ile iletişime geç">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M5 23a13 13 0 1 1 5 5l-7 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path fill="currentColor" d="M10 9q2-1 3 0l1.5 4-2 2q1 3 5 5l2-2.5 4 2q1 4-4 4-8-1-11-11z"/>
+  </svg>
+</a>
 </body>
 </html>

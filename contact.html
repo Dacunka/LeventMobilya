@@ -1,221 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Levent Mobilya</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.ico" type="image/favicon">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İletişim ve Teklif | Levent Mobilya</title>
+  <meta name="description" content="Levent Mobilya Çiğli atölyesine yol tarifi alın, telefonla arayın veya WhatsApp üzerinden projeniz için teklif isteyin.">
+  <meta property="og:title" content="İletişim ve Teklif | Levent Mobilya">
+  <meta property="og:description" content="Levent Mobilya Çiğli atölyesine yol tarifi alın, telefonla arayın veya WhatsApp üzerinden projeniz için teklif isteyin.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Levent Mobilya",
+  "telephone": "+905431591689",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Küçük Çiğli, 8753. Sk. 10 A",
+    "addressLocality": "Çiğli",
+    "addressRegion": "İzmir",
+    "postalCode": "35610",
+    "addressCountry": "TR"
+  }
+}
+  </script>
+  <script defer src="js/navbar.js"></script>
+  <script defer src="js/contact.js"></script>
 </head>
 <body>
-  <nav class="nav">
-    <h2 class="logo">Levent Mobilya</h2>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40V8l10-5v31l12 6-9 5zM20 30V13l12-6v25l-6 3V17M38 4l7 4v31l-14 7-6-3 13-7z" fill="currentColor"/></svg>Levent Mobilya</a>
+    <button class="menu" hidden aria-label="Menü" aria-controls="links" aria-expanded="false">☰</button>
+    <nav id="links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="projects.html">Projelerimiz</a>
+      <a href="about.html">Hakkımızda</a>
+      <a href="contact.html" aria-current="page">İletişim</a>
+    </nav>
+    <a class="btn" href="contact.html#teklif">Teklif al <span aria-hidden="true"><svg class="diagonal" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+  </div>
+</header>
+<main>
+<section class="wrap block split">
+  <div class="info">
+    <div class="eyebrow">İletişim</div>
+    <h1>Bize ulaşın</h1>
+    <h3>Atölye</h3><a href="https://maps.app.goo.gl/aqymTpxToqVYMSNz6">Küçük Çiğli, 8753. Sk. 10 A<br>35610 AOSB, Çiğli / İzmir</a>
+    <h3>Telefon</h3><a href="tel:+905431591689">0543 159 16 89</a>
+    <h3>Diğer kanallar</h3><a href="https://wa.me/905072788725">WhatsApp</a> · <a href="https://www.instagram.com/levent.ozkul35/">Instagram</a> · <a href="mailto:yyusuferenaktas@gmail.com">E-posta</a>
+    <p>Ziyaret saatini netleştirmek için gelmeden önce bizi arayabilirsiniz.</p>
+  </div>
+  <article id="teklif">
+    <h2>Teklif alın</h2>
+    <p>Mesajınız WhatsApp’ta taslak olarak açılır. Bize ulaşması için orada Gönder’e dokunun.</p>
+    <form action="https://wa.me/905072788725" hidden>
+      <label>Adınız ve soyadınız<input name="customer" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
+      <label>Konu<select name="topic"><option>Mutfak</option><option>Banyo</option><option>Gardırop</option><option>Vestiyer</option><option>Özel üretim</option><option>Öneri</option><option>Sponsorluk</option><option>Destek</option></select></label>
+      <label>Mesajınız<textarea name="message" rows="4" maxlength="700" placeholder="Yaklaşık ölçüleri ve ihtiyaçlarınızı yazabilirsiniz." required></textarea></label>
+      <button class="btn">WhatsApp’ta devam et <span aria-hidden="true"><svg class="diagonal" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></button>
+    </form>
+    <noscript><a href="https://wa.me/905072788725">WhatsApp</a></noscript>
+  </article>
+</section>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3122.527780570689!2d27.0552802!3d38.498537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14bbd17626db444f%3A0x18670087b98df58b!2sLevent%20Mobilya!5e0!3m2!1str!2str!4v1754505644127!5m2!1str!2str" width="100%" height="400" title="Levent Mobilya atölyesinin konumu" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
-    <button class="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="primary-menu">
-      <span class="line"></span>
-      <span class="line"></span>
-      <span class="line"></span>
-    </button>
-
-    <ul id="primary-menu" class="nav-list">
-      <li class="button"><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
-      <li class="button"><a href="about.html"><i class="fa-solid fa-circle-info"></i> Hakkımızda</a></li>
-      <li class="button"><a href="contact.html"><i class="fa-solid fa-phone"></i> İletişim</a></li>
-    </ul>
-  </nav>
-
-  <div class="menu-overlay"></div>
-
-<script>
-(function(){
-  const nav     = document.querySelector('.nav');
-  const toggle  = document.querySelector('.nav-toggle');
-  const menu    = document.getElementById('primary-menu');
-  const overlay = document.querySelector('.menu-overlay');
-  if(!nav || !toggle || !menu || !overlay) return;
-
-  const mq = window.matchMedia('(max-width:700px)');
-  const isMobile = () => mq.matches;
-
-  // ——— yardımcılar ———
-  function lockScroll(){ document.body.style.overflow = 'hidden'; }
-  function unlockScroll(){ document.body.style.overflow = ''; }
-
-  function applyMobileClosed(){
-    if(!isMobile()) return;
-    menu.style.height = '0px';
-    menu.style.opacity = '0';
-    menu.style.pointerEvents = 'none';
-    nav.classList.remove('nav--open');
-    toggle.setAttribute('aria-expanded','false');
-    unlockScroll();
-  }
-
-  function applyMobileOpen(){
-    if(!isMobile()) return;
-
-    menu.style.height = menu.scrollHeight + 'px';
-    menu.style.opacity = '1';
-    menu.style.pointerEvents = 'auto';
-    nav.classList.add('nav--open');
-    toggle.setAttribute('aria-expanded','true');
-    lockScroll();
-  }
-
-  function clearInlineForDesktop(){
-
-    menu.style.height = '';
-    menu.style.opacity = '';
-    menu.style.pointerEvents = '';
-    nav.classList.remove('nav--open');
-    toggle.setAttribute('aria-expanded','false');
-    unlockScroll();
-  }
-
-  function initState(){
-    if(isMobile()){
-      applyMobileClosed();
-    }else{
-      clearInlineForDesktop();
-    }
-  }
-
-  toggle.addEventListener('click', function(){
-    if(!isMobile()) return;
-    const open = nav.classList.contains('nav--open');
-    if(open){ applyMobileClosed(); } else { applyMobileOpen(); }
-  });
-
-  menu.addEventListener('click', function(e){
-    if(isMobile() && e.target.closest('a')) applyMobileClosed();
-  });
-
-  overlay.addEventListener('click', function(){
-    if(isMobile() && nav.classList.contains('nav--open')) applyMobileClosed();
-  });
-
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && isMobile() && nav.classList.contains('nav--open')){
-      applyMobileClosed();
-    }
-  });
-
-  document.addEventListener('click', function(e){
-    if(!isMobile()) return;
-    if(!nav.contains(e.target) && nav.classList.contains('nav--open')){
-      applyMobileClosed();
-    }
-  });
-
-  const mqHandler = function(e){
-    if(e.matches){ 
-      applyMobileClosed();
-    }else{         
-      clearInlineForDesktop();
-    }
-  };
-  if(mq.addEventListener) mq.addEventListener('change', mqHandler);
-  else if(mq.addListener) mq.addListener(mqHandler);
-
-  const ro = new ResizeObserver(() => {
-    if(isMobile() && nav.classList.contains('nav--open')){
-      menu.style.height = menu.scrollHeight + 'px';
-    }
-  });
-  ro.observe(menu);
-
-  initState();
-})();
-</script>
-
-
-
-
-  <section class="contactSection">
-    <div class="contact">
-      <h2 style="margin-left: 35px;">Bize Ulaşın</h2>
-      <ul>
-        <li><a href="https://maps.app.goo.gl/aqymTpxToqVYMSNz6" target="_blank"><i class="fa-solid fa-location-dot" style="padding-right: 5px;"></i></i>Küçük Çiğli, 8753. Sk. 10 A, 35610 Aosb/Çiğli/İzmir</a></li>
-        <li><a href="tel:+905431591689"><i class="fa-solid fa-phone" style="padding-right: 5px; padding-top: 10px;"></i>Telefon</a></li>
-        <li><a href="https://wa.me/905072788725?text=Merhaba,%20web%20sitenizden%20ulaşıyorum." target="_blank"><i class="fa-brands fa-whatsapp" style="padding-right: 5px; padding-top: 10px;"></i>Whattsap</a></li>
-        <li><a href="https://www.instagram.com/levent.ozkul35/?utm_source=ig_web_button_share_sheet" target="_blank"><i class="fa-brands fa-instagram" style="padding-right: 5px; padding-top: 10px;"></i>Instagram</a></li>
-      </ul>
-    </div>
-    
-      <div class="contact" id="#form">
-        <h2 style="margin-left: 35px;">Öneriler</h2>
-    <form id="contactForm" action="index.html">
-        <label for="fname">Adınız:</label><br/>
-        <input type="text" id="fname" placeholder="Adınız" required autocomplete="off"><br><br>
-
-        <label for="sname">Soyadınız:</label><br/>
-        <input type="text" id="sname" placeholder="Soyadınız" required autocomplete="off"><br/><br>
-
-        <label for="email">E-mail:</label><br>
-        <input type="email" id="email" placeholder="E-mail" required autocomplete="off"><br><br>
-
-        <h3>İletişim Nedeninizi Seçiniz:</h3>
-
-        <label for="select"></label>
-        <select name="select" required>
-          <option value="Öneri">Öneri</option>
-          <option value="Sponsorluk">Sponsorluk</option>
-          <option value="Destek">Destek</option>
-        </select>
-
-        <h3>Mesajınız:</h3>
-        <textarea name="mesajInput" id="mesajInput" cols="30" rows="8" placeholder="Mesajınızı Buraya Yazınız." required></textarea>
-        <br>
-        <br>
-        <input type="submit" value="Gönder" onclick="submitForm()">
-        <p class="contactSubmitText">Bu form sunucuya veri göndermez. İletişim için <a href="mailto:yyusuferenaktas@gmail.com?subject=İletişim&body=Merhaba,%20Web%20sitenizden%20ulaşıyorum.">Tıklayınız.</a></p>
-
-        <script>
-          function submitForm() {
-          const form = document.getElementById("contactForm");
-            if (form.checkValidity()) {
-            alert("Teşekkürler, Sizinle İletişime Geçilecektir!");
-            form.submit();
-            } else {
-            alert("Lütfen tüm alanları hatasız ve eksiksiz doldurun.");
-            form.reportValidity();
-            }
-          }
-        </script>
-        
-      </form>
-    </div>
-  </section>
-
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3122.527780570689!2d27.0552802!3d38.498537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14bbd17626db444f%3A0x18670087b98df58b!2sLevent%20Mobilya!5e0!3m2!1str!2str!4v1754505644127!5m2!1str!2str" width="100%" height="400" style="border:0; margin-bottom: 75px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-    <footer>
-      <div class="footer">
-        <div class="footer1">
-          <h3 style="text-align: center;">Levent Mobilya</h3>
-          <p style="margin-top: -5px;">30 yıldan fazla deneyim, sayısız müşteri memnuniyeti, kaliteli işçiliği ve öne çıkan güvenirliği ile evinize renk katıyoruz.</p>
-        </div>
-        <div class="footer2">
-          <h3 style="text-align: center;">Menü</h3>
-          <ul style="margin-right: 35px; margin-top: -5px;">
-            <li><a href="index.html">Ana Sayfa</a></li>
-            <li><a href="about.html">Hakkımızda</a></li>
-            <li><a href="contact.html">İletişim</a></li>
-          </ul>
-        </div>
-        <div class="footer3">
-          <h3 style="text-align: center;">Bize Ulaşın</h3>
-          <ul style="margin-right: 35px; margin-top: -5px;">
-            <li><i class="fa-solid fa-location-dot" style="padding-right: 7px;"></i><a href="https://maps.app.goo.gl/aqymTpxToqVYMSNz6" target="_blank">Küçük Çiğli, 8753. Sk. 10 A, 35610 Aosb/Çiğli/İzmir</a></li>
-            <li><i class="fa-brands fa-whatsapp" style="padding-right: 7px;"></i><a href="https://wa.me/905072788725?text=Merhaba,%20web%20sitenizden%20ulaşıyorum." target="_blank">Whattsap</a></li>
-            <li><i class="fa-brands fa-instagram" style="padding-right: 7px;"></i><a href="https://www.instagram.com/levent.ozkul35/?utm_source=ig_web_button_share_sheet" target="_blank">Instagram</a></li>
-          </ul>
-        </div>
-      </div>
-    </footer>
+<section class="wrap block">
+  <h2>Sıkça sorulan sorular</h2>
+  <details><summary>Teklif için hangi bilgiler gerekli?</summary><p>Mobilya türünü, yaklaşık ölçüleri ve istediğiniz malzemeyi belirtin. WhatsApp’ta alanın fotoğrafını da ekleyebilirsiniz.</p></details>
+  <details><summary>Ölçüleri kendim mi almalıyım?</summary><p>İlk görüşmede yaklaşık ölçüler yeterli. Üretim öncesi kesin ölçüleri yerinde alıyoruz.</p></details>
+  <details><summary>Teslim süresi ne kadar?</summary><p>Süre, malzemeye ve işin kapsamına bağlıdır. Tasarım netleştiğinde teslim tarihini birlikte belirliyoruz.</p></details>
+</section>
+</main>
+<footer class="dark">
+  <div class="wrap grid">
+    <a class="logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40V8l10-5v31l12 6-9 5zM20 30V13l12-6v25l-6 3V17M38 4l7 4v31l-14 7-6-3 13-7z" fill="currentColor"/></svg>Levent Mobilya</a>
+    <div><a href="https://maps.app.goo.gl/aqymTpxToqVYMSNz6">Küçük Çiğli, 8753. Sk. 10 A<br>35610 AOSB, Çiğli / İzmir</a></div>
+    <div><a href="tel:+905431591689">0543 159 16 89</a><br><a href="https://wa.me/905072788725">WhatsApp</a> · <a href="https://www.instagram.com/levent.ozkul35/">Instagram</a></div>
+  </div>
+</footer>
+<a class="whatsapp" href="https://wa.me/905072788725" aria-label="WhatsApp ile iletişime geç">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M5 23a13 13 0 1 1 5 5l-7 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path fill="currentColor" d="M10 9q2-1 3 0l1.5 4-2 2q1 3 5 5l2-2.5 4 2q1 4-4 4-8-1-11-11z"/>
+  </svg>
+</a>
 </body>
 </html>
